@@ -72,7 +72,7 @@ function Bars({ points, caption, unit }: { points: { date: string; value: number
             <g key={p.date} onMouseEnter={() => setHover(i)}>
               <rect x={i * bw} y={0} width={bw} height={H} fill="transparent" />
               {h > 0 && (
-                <rect x={i * bw + 1} y={H - h} width={Math.max(1, bw - 3)} height={h} rx={2} fill="#e5562b" opacity={hover === null || hover === i ? 1 : 0.45} />
+                <rect x={i * bw + 1} y={H - h} width={Math.max(1, bw - 3)} height={h} rx={2} fill="#FF5F00" opacity={hover === null || hover === i ? 1 : 0.45} />
               )}
             </g>
           );

@@ -88,7 +88,7 @@ function MiniChart({ data, type }: { data: ChartData; type: 'bar' | 'line' }) {
   const max = Math.max(1, ...values);
   const w = 100 / data.labels.length;
   // Same validated order as the site's chart block.
-  const colors = ['#e5562b', '#2f86d6', '#b8890a', '#9b5fd6'];
+  const colors = ['#FF5F00', '#2f86d6', '#b8890a', '#9b5fd6'];
   return (
     <svg viewBox="0 0 100 50" className="h-32 w-full" role="img" aria-label="Chart preview" preserveAspectRatio="none">
       {type === 'bar'
