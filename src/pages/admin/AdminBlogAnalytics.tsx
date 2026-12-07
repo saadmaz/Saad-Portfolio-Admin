@@ -66,7 +66,7 @@ function ViewsChart({ days }: { days: DailyStats[] }) {
               {h > 0 && (
                 <path
                   d={`M${i * bw + 1},${H} v${-(h - 4)} q0,-4 4,-4 h${bw - 10} q4,0 4,4 v${h - 4} z`}
-                  fill="#e5562b"
+                  fill="#FF5F00"
                   opacity={hover === null || hover === i ? 1 : 0.45}
                 />
               )}
@@ -221,7 +221,7 @@ const AdminBlogAnalytics = () => {
                         <span className="tabular text-muted-foreground">{n} · {Math.round((n / refTotal) * 100)}%</span>
                       </div>
                       <div className="h-1.5 overflow-hidden rounded-full bg-secondary">
-                        <div className="h-full rounded-full bg-[#e5562b]" style={{ width: `${(n / referrers[0][1]) * 100}%` }} />
+                        <div className="h-full rounded-full bg-[#FF5F00]" style={{ width: `${(n / referrers[0][1]) * 100}%` }} />
                       </div>
                     </li>
                   ))}
