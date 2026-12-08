@@ -149,6 +149,10 @@ function MonthYearPicker({
 
 // ─── Zod schema ───────────────────────────────────────────────────────────────
 
+/** The public page shows the overview in a single screen; keep it in step with ExperienceDetailPage. */
+const STORY_MAX_WORDS = 90;
+const countWords = (v?: string) => (v ?? '').trim().split(/\s+/).filter(Boolean).length;
+
 const schema = z.object({
   company_name: z.string().min(2, 'Company name is required'),
   company_logo: z.string().optional(),
@@ -162,7 +166,10 @@ const schema = z.object({
   start_year: z.coerce.number().min(1950).max(2100).optional(),
   end_month: z.string().optional(),
   end_year: z.coerce.number().min(1950).max(2100).optional(),
-  description: z.string().optional(),
+  description: z
+    .string()
+    .optional()
+    .refine((v) => countWords(v) <= STORY_MAX_WORDS, `Keep the overview to ${STORY_MAX_WORDS} words or fewer so it fits one screen.`),
   achievements: z.string().optional(),
   is_featured: z.boolean().default(false),
   display_order: z.coerce.number().optional(),
@@ -786,12 +793,17 @@ const ExperienceForm = () => {
             </CardHeader>
             <CardContent className="p-5">
               <div className="flex items-center justify-between mb-2">
-                <p className="text-xs text-muted-foreground">Company-level summary</p>
-                <span className="text-[12px] text-muted-foreground">{(watch('description') ?? '').length}/2000</span>
+                <p className="text-xs text-muted-foreground">The story shown on the company page. One screen: {STORY_MAX_WORDS} words max.</p>
+                <span
+                  className={`text-[12px] ${countWords(watch('description')) > STORY_MAX_WORDS ? 'text-danger-fg font-medium' : 'text-muted-foreground'}`}
+                >
+                  {countWords(watch('description'))}/{STORY_MAX_WORDS} words
+                </span>
               </div>
               <Textarea {...register('description')}
                 placeholder="Describe your overall responsibilities, what you worked on, and your impact…"
                 maxLength={2000} rows={5} className="resize-none" />
+              {errors.description && <p className="mt-1.5 text-xs text-danger-fg">{errors.description.message}</p>}
             </CardContent>
           </Card>
 
